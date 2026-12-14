@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>MALHA — Edge, Rede &amp; Segurança Global</title>
+<meta name="description" content="MALHA: CDN, segurança, DNS, funções na borda e Zero Trust em uma rede global de baixa latência.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --warm:#fff8f1; --warm2:#fff1e4; --ink:#1c1712; --ink2:#4a4239; --muted:#7a6f63;
+  --line:#eadfd2; --line2:#f1e7da; --orange:#f48120; --orange-d:#e8590c; --orange-soft:#ffe8d3;
+  --amber:#f5a300; --green:#178a4c; --green-soft:#e4f4ea; --red:#d64533; --card:#fff;
+  --shadow:0 18px 45px rgba(90,45,5,.10),0 2px 8px rgba(90,45,5,.06);
+  --shadow-sm:0 6px 22px rgba(90,45,5,.08);
+  --r:18px; --max:1220px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--orange);color:#fff}
+a{color:inherit}
+button{font:inherit;cursor:pointer;min-height:40px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px;width:100%}
+.hero-grid>*,.map-grid>*,.sim-grid>*,.threat-grid>*,.edge-grid>*,.dns-grid>*,.zt-grid>*,.features>*,.plans>*{min-width:0}
+svg{max-width:100%;height:auto}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Archivo Narrow","Arial Narrow",sans-serif;font-stretch:condensed;text-transform:uppercase;letter-spacing:.01em;line-height:.95;margin:0}
+h2{font-size:clamp(1.9rem,3.2vw,2.6rem);font-weight:700}
+h3{font-size:1.55rem;font-weight:600}
+p{margin:0}
+.mono{font-family:"IBM Plex Mono",monospace}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-d)}
+.eyebrow::before{content:"";width:26px;height:3px;background:var(--orange);border-radius:2px}
+.lead{color:var(--ink2);font-size:1.08rem;max-width:640px}
+section{padding:92px 0}
+.sec-head{max-width:760px;margin-bottom:42px}
+.sec-head .lead{margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 26px;font-weight:700;font-size:.98rem;text-decoration:none;border:2px solid var(--ink);transition:transform .15s,background .15s,color .15s;min-height:48px}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--orange-d);border-color:var(--orange-d);color:#fff;box-shadow:0 10px 24px rgba(232,89,12,.28)}
+.btn-primary:hover{background:#cf4e08}
+.btn-ghost{background:#fff;color:var(--ink)}
+.btn-ghost:hover{background:var(--warm)}
+.btn-dark{background:var(--ink);color:#fff}
+.chip{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.86rem;font-weight:600;color:var(--ink2)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none;box-shadow:0 0 0 4px var(--green-soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm)}
+/* NAV */
+header{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.nav{display:flex;align-items:center;gap:22px;height:68px;min-width:0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none;white-space:nowrap}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--ink);display:grid;place-items:center;flex:none}
+.logo b{font-family:"Barlow Condensed",sans-serif;font-size:1.6rem;letter-spacing:.06em;line-height:1;white-space:nowrap}
+.logo small{display:block;font-family:"IBM Plex Mono",monospace;font-size:.52rem;letter-spacing:.2em;color:var(--orange-d);font-weight:600;white-space:nowrap}
+.nav-links{display:flex;gap:2px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{text-decoration:none;font-weight:600;font-size:.85rem;color:var(--ink2);padding:9px 10px;border-radius:999px;white-space:nowrap}
+.nav-links a:hover{background:var(--warm2);color:var(--ink)}
+.nav-cta{margin-left:8px;padding:10px 20px;min-height:44px;white-space:nowrap;flex:none}
+.burger{display:none;margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:12px;width:46px;height:46px;font-size:1.2rem}
+.mobile-menu{display:none;border-top:1px solid var(--line2);padding:10px 22px 18px;background:#fff}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:13px 6px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line2)}
+/* HERO */
+.hero{padding:138px 0 0;background:
+  radial-gradient(700px 380px at 88% 8%,#ffe3c7 0%,rgba(255,227,199,0) 62%),
+  radial-gradient(560px 340px at 4% 30%,#fff0dd 0%,rgba(255,240,221,0) 60%),#fff;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(1.8rem,2.7vw,2.55rem);letter-spacing:0;font-weight:700;line-height:1.05;margin:16px 0 18px;text-wrap:balance;overflow-wrap:normal;word-break:normal;hyphens:none}
+.hero h1 em{font-style:normal;color:var(--orange-d);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.14em;background:var(--orange-soft);z-index:-1;border-radius:3px}
+.hero .lead{font-size:1.05rem}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 22px}
+.hero-note{font-size:.9rem;color:var(--muted)}
+.hero-note b{color:var(--ink)}
+.net-card{position:relative;padding:20px 20px 14px}
+.net-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.net-head .mono{font-size:.8rem;color:var(--muted)}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.85rem;color:var(--green)}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(23,138,76,.45)}70%{box-shadow:0 0 0 10px rgba(23,138,76,0)}100%{box-shadow:0 0 0 0 rgba(23,138,76,0)}}
+.net-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.net-stats div{background:var(--warm);border:1px solid var(--line2);border-radius:12px;padding:10px 12px}
+.net-stats b{font-family:"Barlow Condensed",sans-serif;font-size:1.5rem;line-height:1;display:block}
+.net-stats span{font-size:.74rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.arc{stroke:var(--orange);stroke-width:1.6;fill:none;stroke-dasharray:5 6;opacity:.75;animation:dash 2.6s linear infinite}
+.arc.soft{stroke:#f3b57e;opacity:.6}
+@keyframes dash{to{stroke-dashoffset:-44}}
+.node{fill:#fff;stroke:var(--orange-d);stroke-width:2.4}
+.node-core{fill:var(--orange-d)}
+.city{font-family:"IBM Plex Mono",monospace;font-size:10.5px;fill:var(--ink2);font-weight:600}
+.kpis{margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.kpis-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.kpi{padding:28px 24px;border-left:1px solid var(--line2)}
+.kpi:first-child{border-left:none}
+.kpi b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:2.9rem;white-space:nowrap;line-height:1;color:var(--ink)}
+.kpi b i{font-style:normal;color:var(--orange-d)}
+.kpi>span{display:block;color:var(--muted);font-size:.9rem;font-weight:600;margin-top:4px}
+.segments{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:26px 0 8px}
+.segments p{font-weight:700;color:var(--muted);font-size:.9rem;margin-right:6px}
+/* MAP */
+.alt{background:var(--warm)}
+.map-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:26px;align-items:stretch}
+.map-card{padding:22px}
+.region-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.region-btn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:.9rem;color:var(--ink2)}
+.region-btn:hover{border-color:var(--orange)}
+.region-btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.map-node{cursor:pointer}
+.map-node circle{fill:#fff;stroke:var(--orange-d);stroke-width:2.2;transition:r .15s}
+.map-node text{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;fill:var(--ink2)}
+.map-node.active circle{fill:var(--orange-d);stroke:var(--orange-d)}
+.map-node.active text{fill:var(--orange-d)}
+.continent{fill:#ffe9d6;stroke:#f6cfa8;stroke-width:1.2}
+.graticule{stroke:#f3e3d0;stroke-width:1;fill:none}
+.region-panel{padding:28px;display:flex;flex-direction:column}
+.region-panel h3{font-size:2.1rem}
+.region-panel .sub{color:var(--muted);font-size:.92rem;margin:6px 0 20px}
+.metric-row{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-top:1px dashed var(--line)}
+.metric-row span{color:var(--muted);font-size:.9rem;font-weight:600}
+.metric-row b{font-family:"Barlow Condensed",sans-serif;font-size:1.7rem}
+.metric-row b small{font-size:1rem;color:var(--orange-d)}
+.cities{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.cities span{background:var(--warm2);border-radius:999px;padding:5px 12px;font-size:.83rem;font-weight:600}
+.route-note{margin-top:auto;padding-top:20px;color:var(--ink2);font-size:.94rem}
+.route-note b{color:var(--orange-d)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.feature{padding:26px}
+.feature .ico{width:48px;height:48px;border-radius:14px;background:var(--orange-soft);display:grid;place-items:center;margin-bottom:16px}
+.feature p{color:var(--ink2);font-size:.96rem;margin-top:8px}
+/* SIMULATOR */
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.sim-card{padding:30px}
+.slider-row{margin-bottom:26px}
+.slider-row label{display:flex;justify-content:space-between;font-weight:700;font-size:.96rem;margin-bottom:10px}
+.slider-row output{font-family:"IBM Plex Mono",monospace;color:var(--orange-d);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--orange-d);height:36px;cursor:pointer}
+.sim-results{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.result{background:var(--ink);color:#fff;border-radius:var(--r);padding:24px}
+.result.light{background:var(--warm);color:var(--ink);border:1px solid var(--line)}
+.result span{font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;opacity:.75}
+.result b{font-family:"Barlow Condensed",sans-serif;font-size:2.6rem;line-height:1.05;display:block;margin-top:6px}
+.result b i{font-style:normal;color:var(--orange)}
+.result p{font-size:.88rem;opacity:.8;margin-top:6px}
+.bar-track{height:16px;background:#f3e7d8;border-radius:999px;overflow:hidden;display:flex;margin:14px 0 8px}
+.bar-hit{background:linear-gradient(90deg,var(--amber),var(--orange-d));height:100%;transition:width .35s}
+.bar-miss{background:#d8c9b8;height:100%;transition:width .35s}
+.bar-legend{display:flex;gap:18px;font-size:.85rem;font-weight:600;color:var(--ink2);flex-wrap:wrap}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.rule{padding:24px}
+.rule code{font-family:"IBM Plex Mono",monospace;font-size:.82rem;background:var(--warm);border:1px solid var(--line2);border-radius:8px;padding:3px 8px;color:var(--orange-d);font-weight:600}
+.rule p{color:var(--ink2);font-size:.94rem;margin-top:10px}
+/* SECURITY */
+.sec-dark{background:var(--ink);color:#fff}
+.sec-dark .lead{color:#cfc4b8}
+.sec-dark .eyebrow{color:var(--amber)}
+.sec-dark .eyebrow::before{background:var(--amber)}
+.threat-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+.threat-panel{background:#26201a;border:1px solid #3a322a;border-radius:var(--r);padding:26px}
+.threat-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.threat-count{font-family:"Barlow Condensed",sans-serif;font-size:4rem;line-height:1;color:#fff}
+.threat-count small{display:block;font-family:"Archivo",sans-serif;font-size:.85rem;color:#b8aa9a;font-weight:600;margin-top:4px}
+.pause-btn{background:#fff;border:none;border-radius:999px;padding:10px 18px;font-weight:700;color:var(--ink)}
+.feed{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;min-height:252px}
+.feed li{display:flex;gap:12px;align-items:center;background:#1c1712;border:1px solid #362d24;border-radius:12px;padding:11px 14px;font-size:.9rem;animation:slidein .4s ease}
+@keyframes slidein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.feed .tag{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;background:#4a2408;color:#ffb37a;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.feed .where{color:#b8aa9a;margin-left:auto;white-space:nowrap;font-size:.84rem}
+.feed .blocked{color:#7ddba3;font-weight:700;white-space:nowrap}
+.layers{display:grid;gap:12px}
+.layer{background:#26201a;border:1px solid #3a322a;border-radius:14px;padding:18px 20px;display:flex;gap:16px;align-items:flex-start}
+.layer .num{font-family:"Barlow Condensed",sans-serif;font-size:1.7rem;color:var(--amber);line-height:1;flex:none;width:34px}
+.layer p{color:#cfc4b8;font-size:.93rem;margin-top:3px}
+.layer h3{font-size:1.3rem}
+/* EDGE */
+.code-card{overflow:hidden}
+.code-tabs{display:flex;gap:6px;padding:14px 14px 0;flex-wrap:wrap}
+.code-tab{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-weight:700;font-size:.9rem;color:var(--ink2)}
+.code-tab[aria-selected="true"]{background:var(--orange-d);border-color:var(--orange-d);color:#fff}
+pre{margin:14px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--ink);color:#f5ead9;border-radius:14px;padding:22px;overflow-x:auto;font-family:"IBM Plex Mono",monospace;font-size:.86rem;line-height:1.65}
+pre .k{color:#ffb37a}pre .s{color:#ffd98a}pre .c{color:#9a8b7a}pre .f{color:#fff;font-weight:600}
+.code-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:0 22px 20px;flex-wrap:wrap}
+.code-foot p{color:var(--muted);font-size:.9rem}
+.copy-btn{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px 18px;font-weight:700}
+.edge-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:start}
+.lat-card{padding:28px}
+.lat-row{margin:18px 0}
+.lat-row label{display:flex;justify-content:space-between;font-weight:700;font-size:.94rem;margin-bottom:8px}
+.lat-row label output{font-family:"IBM Plex Mono",monospace;color:var(--orange-d)}
+.lat-bar{height:22px;border-radius:8px;background:#e9ddce;position:relative;overflow:hidden}
+.lat-bar i{position:absolute;inset:0 auto 0 0;border-radius:8px;transition:width .5s ease}
+.lat-origin i{background:#b8a893}.lat-edge i{background:linear-gradient(90deg,var(--amber),var(--orange-d))}
+.city-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.use-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+/* DNS */
+.dns-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:start}
+.dns-card{padding:26px}
+.dns-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.dns-table th{text-align:left;color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;padding:10px 8px;border-bottom:2px solid var(--line)}
+.dns-table td{padding:12px 8px;border-bottom:1px solid var(--line2);vertical-align:middle;word-break:break-word}
+.dns-table .mono{font-size:.86rem}
+.type-badge{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.78rem;background:var(--orange-soft);color:var(--orange-d);border-radius:6px;padding:3px 8px}
+.del-btn{background:#fff;border:1px solid var(--line);border-radius:9px;width:38px;height:38px;color:var(--red);font-weight:700}
+.dns-form{display:grid;grid-template-columns:110px 1fr;gap:10px;margin-top:20px}
+.dns-form .full{grid-column:1/-1}
+.field label{display:block;font-weight:700;font-size:.86rem;margin-bottom:6px}
+.field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:#fff;min-height:48px}
+.field input:focus,.field select:focus{border-color:var(--orange);outline:none}
+.form-msg{font-size:.9rem;font-weight:600;margin-top:10px;min-height:1.4em}
+.prop-steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.prop-steps li{display:flex;gap:12px;align-items:center;color:var(--muted);font-weight:600;font-size:.94rem}
+.prop-steps .st{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.8rem;flex:none;background:#fff}
+.prop-steps li.done{color:var(--ink)}
+.prop-steps li.done .st{background:var(--green);border-color:var(--green);color:#fff}
+/* ANALYTICS */
+.chart-card{padding:26px}
+.chart-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chart-wrap{position:relative}
+.tooltip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px;font-size:.84rem;font-weight:600;opacity:0;transition:opacity .15s;transform:translate(-50%,-120%);white-space:nowrap;z-index:3}
+.chart-pt{fill:#fff;stroke:var(--orange-d);stroke-width:2.4;cursor:pointer}
+.chart-pt:hover,.chart-pt:focus{fill:var(--orange-d)}
+.grid-line{stroke:#f1e4d3;stroke-width:1}
+.axis{font-family:"IBM Plex Mono",monospace;font-size:10.5px;fill:var(--muted)}
+.cwv{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.cwv-card{padding:24px}
+.cwv-card .val{font-family:"Barlow Condensed",sans-serif;font-size:2.7rem;line-height:1}
+.cwv-card .val small{font-size:1.2rem;color:var(--orange-d)}
+.gauge{height:10px;border-radius:999px;background:#f0e4d4;margin:14px 0 10px;overflow:hidden}
+.gauge i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--orange-d));border-radius:999px}
+.cwv-card p{color:var(--ink2);font-size:.92rem}
+.good{color:var(--green);font-weight:700}
+/* ZERO TRUST */
+.zt-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
+.zt-flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.zt-box{flex:1;min-width:118px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:18px 14px;text-align:center}
+.zt-box b{font-family:"Barlow Condensed",sans-serif;font-size:1.25rem;text-transform:uppercase;display:block;line-height:1.05}
+.zt-box span{font-size:.8rem;color:var(--muted)}
+.zt-box.hot{border-color:var(--orange);background:var(--warm)}
+.zt-arrow{align-self:center;padding:0 6px;color:var(--orange-d);font-weight:700;font-size:1.2rem}
+.policy-card{padding:28px}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 0;border-bottom:1px dashed var(--line)}
+.toggle-row div b{display:block}
+.toggle-row div span{font-size:.87rem;color:var(--muted)}
+.switch{flex:none;width:58px;height:34px;border-radius:999px;border:2px solid var(--line);background:#f3e9db;position:relative;transition:background .2s;min-height:34px}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:left .2s}
+.switch[aria-checked="true"]{background:var(--orange-d);border-color:var(--orange-d)}
+.switch[aria-checked="true"]::after{left:27px}
+.decision{margin-top:20px;border-radius:14px;padding:18px 20px;font-weight:700;display:flex;gap:12px;align-items:center}
+.decision.allow{background:var(--green-soft);color:#0d5c31}
+.decision.deny{background:#fdeae6;color:#8f2a1c}
+.decision small{display:block;font-weight:500}
+/* PRICING */
+.billing{display:inline-flex;background:var(--warm2);border:1px solid var(--line);border-radius:999px;padding:5px;gap:4px;margin-bottom:34px}
+.billing button{border:none;background:transparent;border-radius:999px;padding:10px 22px;font-weight:700;color:var(--ink2)}
+.billing button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+.plan{padding:30px 26px;display:flex;flex-direction:column;position:relative}
+.plan.featured{border:2.5px solid var(--orange-d);box-shadow:var(--shadow)}
+.plan .flag{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--orange-d);color:#fff;font-weight:700;font-size:.8rem;border-radius:999px;padding:5px 16px;white-space:nowrap}
+.plan h3{font-size:1.9rem}
+.plan .desc{color:var(--muted);font-size:.92rem;margin:6px 0 18px}
+.price{font-family:"Barlow Condensed",sans-serif;font-size:3rem;line-height:1}
+.price small{font-size:1.05rem;color:var(--muted);font-family:"Archivo",sans-serif;font-weight:600}
+.plan ul{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:10px;font-size:.93rem;color:var(--ink2)}
+.plan li{display:flex;gap:9px}
+.plan li::before{content:"✓";color:var(--orange-d);font-weight:700}
+.plan .btn{margin-top:auto;width:100%}
+.faq{max-width:820px;margin:56px auto 0}
+.faq-item{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff;overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border:none;text-align:left;padding:19px 22px;font-weight:700;font-size:1rem;min-height:56px}
+.faq-q .plus{color:var(--orange-d);font-size:1.4rem;flex:none;transition:transform .2s}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 22px 20px;color:var(--ink2)}
+.faq-item.open .faq-a{display:block}
+/* CTA + FOOTER */
+.cta{background:linear-gradient(120deg,var(--orange-d),#c2410c);color:#fff;border-radius:26px;padding:56px;text-align:center}
+.cta h2{color:#fff}
+.cta p{color:#ffe3cd;max-width:560px;margin:14px auto 28px}
+.cta .btn{background:#fff;color:var(--orange-d);border-color:#fff}
+footer{background:var(--ink);color:#cfc4b8;padding:64px 0 40px;margin-top:92px}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,.7fr);gap:36px}
+footer h4{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff;font-size:1.25rem;margin:0 0 14px;letter-spacing:.04em}
+footer a{color:#cfc4b8;text-decoration:none;display:block;padding:6px 0;font-size:.94rem}
+footer a:hover{color:#fff}
+.foot-brand b{font-family:"Barlow Condensed",sans-serif;font-size:2.2rem;color:#fff;letter-spacing:.06em}
+.signature{border-top:1px solid #38302a;margin-top:44px;padding-top:26px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.92rem}
+.signature a{display:inline;color:var(--amber);font-weight:700;padding:0}
+@media(max-width:1180px){
+  .nav{gap:14px}
+  .nav-links a{padding:10px 8px;font-size:.86rem}
+  .nav-cta{padding:10px 16px}
+}
+@media(max-width:1020px){
+  .nav-links{display:none}.burger{display:block}.nav-cta{display:none}
+  .hero-grid,.map-grid,.sim-grid,.threat-grid,.edge-grid,.dns-grid,.zt-grid{grid-template-columns:1fr}
+  .features,.rules,.use-cases,.cwv{grid-template-columns:1fr 1fr}
+  .plans{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  section{padding:64px 0}
+  .hero{padding-top:112px}
+  .hero h1{font-size:clamp(1.3rem,5.3vw,1.75rem);letter-spacing:-.01em}
+  .hero .chip{white-space:normal;font-size:.78rem;padding:7px 12px}
+  .logo b{font-size:1.45rem}
+  .logo small{font-size:.48rem;letter-spacing:.16em}
+  h2{font-size:clamp(1.45rem,6vw,1.9rem)}
+  .net-stats b{font-size:1.15rem;white-space:nowrap}
+  .net-head{flex-wrap:wrap}
+  .kpi b{font-size:2rem}
+  .kpis-grid{grid-template-columns:1fr 1fr}
+  .kpi{padding:20px 16px;border-top:1px solid var(--line2)}
+  .kpi b{font-size:2.3rem}
+  .features,.rules,.use-cases,.cwv,.plans,.sim-results{grid-template-columns:1fr}
+  .cta{padding:40px 24px}
+  .threat-count{font-size:3.1rem}
+  .feed li{flex-wrap:wrap}
+  .feed .where{margin-left:0}
+  .dns-form{grid-template-columns:1fr}
+  .dns-table th:nth-child(4),.dns-table td:nth-child(4){display:none}
+  .zt-arrow{transform:rotate(90deg);padding:6px 0;width:100%;text-align:center}
+  .foot-grid{grid-template-columns:1fr}
+  pre{font-size:.78rem;padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#topo" aria-label="MALHA — início">
+      <span class="logo-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="6" r="2.4" fill="#f48120"/><circle cx="18" cy="5" r="2.4" fill="#fff"/><circle cx="12" cy="13" r="2.8" fill="#f48120"/><circle cx="5" cy="19" r="2.4" fill="#fff"/><circle cx="19" cy="18" r="2.4" fill="#f48120"/><path d="M7 7l3.4 4M16 6.4l-2.6 4.2M10 15l-3.2 2.6M14.4 14.6l2.8 2M7.4 18.6h9.2" stroke="#f5a300" stroke-width="1.4"/></svg></span>
+      <span><b>MALHA</b><small>EDGE · REDE · SEGURANÇA</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#rede">Rede global</a><a href="#cdn">CDN &amp; Cache</a><a href="#seguranca">Segurança</a>
+      <a href="#edge">Edge</a><a href="#dns">DNS</a><a href="#performance">Performance</a>
+      <a href="#zero-trust">Zero Trust</a><a href="#planos">Planos</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="#planos">Começar grátis</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu">☰</button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu móvel">
+    <a href="#rede">Rede global</a><a href="#cdn">CDN &amp; Cache</a><a href="#seguranca">Segurança</a>
+    <a href="#edge">Edge Computing</a><a href="#dns">DNS &amp; Domínios</a><a href="#performance">Performance</a>
+    <a href="#zero-trust">Zero Trust</a><a href="#planos">Planos &amp; preços</a>
+  </nav>
+</header>
+
+<main id="topo">
+<!-- CAPA -->
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="chip"><span class="dot"></span> Rede operacional · 320+ cidades</span>
+        <h1>Sua aplicação a <em>milissegundos</em> de qualquer usuário do planeta</h1>
+        <p class="lead">A MALHA coloca seu conteúdo, suas funções e sua defesa na borda da rede — perto de quem acessa. CDN, WAF, DNS e computação distribuída em uma única plataforma, sem trocar de provedor nem reescrever sua stack.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#planos">Criar conta grátis →</a>
+          <a class="btn btn-ghost" href="#rede">Explorar a rede</a>
+        </div>
+        <p class="hero-note"><b>Sem cartão de crédito.</b> Ative em minutos mudando só o DNS. Cancele quando quiser.</p>
+      </div>
+      <div class="card net-card" role="img" aria-label="Diagrama da rede global MALHA ligando São Paulo, Frankfurt, Singapura, Virgínia e Sydney">
+        <div class="net-head">
+          <span class="live"><span class="pulse"></span> Tráfego ao vivo</span>
+          <span class="mono" id="heroClock">— req/s</span>
+        </div>
+        <svg viewBox="0 0 520 330" width="100%" aria-hidden="true">
+          <circle cx="260" cy="165" r="148" fill="#fff8f1" stroke="#f3ddc6"/>
+          <ellipse cx="260" cy="165" rx="148" ry="58" fill="none" stroke="#f3ddc6"/>
+          <ellipse cx="260" cy="165" rx="58" ry="148" fill="none" stroke="#f3ddc6"/>
+          <line x1="112" y1="165" x2="408" y2="165" stroke="#f3ddc6"/>
+          <path class="arc" d="M150 235 Q260 90 355 105"/>
+          <path class="arc soft" d="M150 235 Q90 140 170 95"/>
+          <path class="arc" d="M355 105 Q450 160 415 240"/>
+          <path class="arc soft" d="M170 95 Q270 40 355 105"/>
+          <path class="arc soft" d="M150 235 Q300 310 415 240"/>
+          <circle class="node" cx="150" cy="235" r="7"/><circle class="node-core" cx="150" cy="235" r="3"/>
+          <circle class="node" cx="170" cy="95" r="7"/><circle class="node-core" cx="170" cy="95" r="3"/>
+          <circle class="node" cx="355" cy="105" r="7"/><circle class="node-core" cx="355" cy="105" r="3"/>
+          <circle class="node" cx="415" cy="240" r="7"/><circle class="node-core" cx="415" cy="240" r="3"/>
+          <circle class="node" cx="262" cy="168" r="9"/><circle class="node-core" cx="262" cy="168" r="4"/>
+          <text class="city" x="118" y="262">SÃO PAULO · 9ms</text>
+          <text class="city" x="128" y="80">VIRGÍNIA · 14ms</text>
+          <text class="city" x="330" y="88">FRANKFURT · 11ms</text>
+          <text class="city" x="372" y="268">SINGAPURA · 13ms</text>
+          <text class="city" x="238" y="196">NÚCLEO MALHA</text>
+        </svg>
+        <div class="net-stats">
+          <div><b id="statLatency">18ms</b><span>Latência mediana</span></div>
+          <div><b>94,2%</b><span>Cache hit ratio</span></div>
+          <div><b id="statBlocked">1,28 mi</b><span>Ataques barrados hoje</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="segments" aria-label="Segmentos atendidos">
+      <p>Feita para quem não pode cair:</p>
+      <span class="chip">E-commerce</span><span class="chip">Fintechs</span><span class="chip">Streaming</span>
+      <span class="chip">SaaS B2B</span><span class="chip">Games</span><span class="chip">Setor público</span><span class="chip">Mídia &amp; notícias</span>
+    </div>
+  </div>
+  <div class="kpis"><div class="wrap kpis-grid">
+    <div class="kpi"><b><span data-count="320">0</span><i>+</i></b><span>cidades com pontos de presença</span></div>
+    <div class="kpi"><b><span data-count="18">0</span><i>ms</i></b><span>de latência mediana global</span></div>
+    <div class="kpi"><b><span data-count="62">0</span><i> bi</i></b><span>de requisições por dia</span></div>
+    <div class="kpi"><b>99,99<i>%</i></b><span>de uptime com SLA em contrato</span></div>
+  </div></div>
+</div>
+
+<!-- REDE GLOBAL -->
+<section id="rede" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Rede global</span>
+      <h2>Perto do usuário,<br>longe do gargalo</h2>
+      <p class="lead">Cada requisição é roteada para o ponto de presença mais rápido naquele instante — não apenas o mais próximo no mapa. Clique em uma região para ver latência, capacidade e cidades atendidas.</p>
+    </div>
+    <div class="map-grid">
+      <div class="card map-card">
+        <div class="region-btns" id="regionBtns" role="group" aria-label="Escolher região"></div>
+        <svg viewBox="0 0 760 400" width="100%" role="img" aria-label="Mapa-múndi esquemático com pontos de presença da MALHA">
+          <path class="graticule" d="M0 100H760M0 200H760M0 300H760M140 0V400M300 0V400M460 0V400M620 0V400"/>
+          <!-- continentes esquemáticos -->
+          <path class="continent" d="M60 90 L190 60 L265 95 L240 160 L185 185 L150 150 L95 165 L55 130 Z"/>
+          <path class="continent" d="M185 215 L250 205 L275 265 L240 345 L205 360 L185 285 Z"/>
+          <path class="continent" d="M350 80 L455 65 L480 110 L430 145 L365 140 L340 110 Z"/>
+          <path class="continent" d="M365 165 L455 155 L490 215 L450 300 L405 295 L370 225 Z"/>
+          <path class="continent" d="M490 75 L650 60 L700 115 L650 175 L560 185 L500 140 Z"/>
+          <path class="continent" d="M600 260 L690 250 L710 305 L645 335 L600 305 Z"/>
+          <g id="mapNodes"></g>
+        </svg>
+        <p class="mono" style="font-size:.8rem;color:var(--muted)">Mapa esquemático · latências medianas medidas da borda ao usuário final</p>
+      </div>
+      <aside class="card region-panel" aria-live="polite">
+        <span class="eyebrow" id="regionCode">AMÉRICA DO SUL</span>
+        <h3 id="regionName">América do Sul</h3>
+        <p class="sub" id="regionDesc"></p>
+        <div class="metric-row"><span>Latência mediana</span><b><span id="regionLatency">—</span><small> ms</small></b></div>
+        <div class="metric-row"><span>Pontos de presença</span><b id="regionPops">—</b></div>
+        <div class="metric-row"><span>Capacidade de borda</span><b><span id="regionCap">—</span><small> Tbps</small></b></div>
+        <div class="metric-row"><span>Usuários a &lt; 25ms</span><b><span id="regionNear">—</span><small>%</small></b></div>
+        <div class="cities" id="regionCities"></div>
+        <p class="route-note"><b>Roteamento inteligente:</b> <span id="regionRoute"></span></p>
+      </aside>
+    </div>
+    <div class="features">
+      <article class="card feature">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e8590c" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div>
+        <h3>Anycast de verdade</h3>
+        <p>Um único IP anunciado em todas as cidades. Se um ponto de presença degrada, o tráfego migra em segundos — sem TTL, sem intervenção manual.</p>
+      </article>
+      <article class="card feature">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e8590c" stroke-width="2"><path d="M4 17l6-6 4 4 6-8"/><path d="M14 7h6v6"/></svg></div>
+        <h3>Backbone privado</h3>
+        <p>Depois da borda, seus dados viajam pela nossa malha de fibra própria, fugindo da internet pública congestionada até a origem.</p>
+      </article>
+      <article class="card feature">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e8590c" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+        <h3>Failover automático</h3>
+        <p>Health checks a cada 5 segundos e balanceamento por latência, geografia ou peso. Origem caiu, a MALHA desvia — seu usuário nem percebe.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CDN & CACHE -->
+<section id="cdn">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">CDN &amp; Cache</span>
+      <h2>Cache que trabalha<br>antes da origem acordar</h2>
+      <p class="lead">A primeira visita busca na origem; as próximas milhões são servidas da borda, em milissegundos. Ajuste os controles e veja quanto tráfego e dinheiro o cache tira das costas do seu servidor.</p>
+    </div>
+    <div class="sim-grid">
+      <div class="card sim-card">
+        <h3 style="margin-bottom:22px">Simulador de economia</h3>
+        <div class="slider-row">
+          <label for="simVisitors">Visitas por mês <output id="outVisitors">2,0 mi</output></label>
+          <input type="range" id="simVisitors" min="100000" max="50000000" step="100000" value="2000000">
+        </div>
+        <div class="slider-row">
+          <label for="simSize">Peso médio da página <output id="outSize">2,4 MB</output></label>
+          <input type="range" id="simSize" min="0.3" max="8" step="0.1" value="2.4">
+        </div>
+        <div class="slider-row" style="margin-bottom:6px">
+          <label for="simHit">Cache hit ratio <output id="outHit">92%</output></label>
+          <input type="range" id="simHit" min="40" max="99" step="1" value="92">
+        </div>
+        <div class="bar-track" aria-hidden="true"><div class="bar-hit" id="barHit" style="width:92%"></div><div class="bar-miss" id="barMiss" style="width:8%"></div></div>
+        <div class="bar-legend"><span>● Servido da borda</span><span style="color:var(--muted)">● Buscado na origem</span></div>
+      </div>
+      <div class="sim-results" aria-live="polite">
+        <div class="result"><span>Banda economizada / mês</span><b id="resBand">—</b><p>Tráfego que nunca chega ao seu servidor de origem.</p></div>
+        <div class="result light"><span>Tempo de resposta</span><b id="resTime">—</b><p id="resTimeNote">Tempo médio ponderado entre borda e origem.</p></div>
+        <div class="result light"><span>Economia estimada / mês</span><b id="resMoney">—</b><p>Comparado a servir tudo da origem a R$ 0,42/GB.</p></div>
+        <div class="result"><span>Requisições à origem</span><b id="resOrigin">—</b><p id="resOriginNote">Contra o total de visitas do mês.</p></div>
+      </div>
+    </div>
+    <div class="rules">
+      <article class="card rule"><h3>Regras por rota</h3><p><code>/assets/*</code> cache de 30 dias, <code>/api/preco</code> de 10 segundos com <em>stale-while-revalidate</em>. Você define por padrão de URL, header ou cookie.</p></article>
+      <article class="card rule"><h3>Purge em segundos</h3><p>Publicou preço errado? Invalide por URL, por tag ou tudo de uma vez — a purga se propaga para as 320+ cidades em menos de 5 segundos.</p></article>
+      <article class="card rule"><h3>Cache de HTML dinâmico</h3><p>Páginas personalizadas também entram: cache por segmento de usuário, país ou dispositivo, sem vazar conteúdo de um cliente para outro.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- SEGURANÇA -->
+<section id="seguranca" class="sec-dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Segurança</span>
+      <h2>Defesa em camadas,<br>ataque sem passagem</h2>
+      <p class="lead">WAF, mitigação de DDoS, gestão de bots e rate limiting rodando na borda — o tráfego malicioso morre antes de encostar na sua infraestrutura. Painel demonstrativo, com eventos simulados em tempo real.</p>
+    </div>
+    <div class="threat-grid">
+      <div class="threat-panel">
+        <div class="threat-top">
+          <div class="threat-count"><span id="threatCount">1.284.903</span><small>ataques bloqueados hoje · demonstração ao vivo</small></div>
+          <button class="pause-btn" id="pauseFeed" aria-pressed="false">Pausar painel</button>
+        </div>
+        <ul class="feed" id="threatFeed" aria-label="Eventos de ataque bloqueados"></ul>
+      </div>
+      <div class="layers">
+        <div class="layer"><span class="num">01</span><div><h3>DDoS L3/L4 + L7</h3><p>Absorção ilimitada de volumetria e mitigação de flood HTTP em menos de 3 segundos, sem cobrança por pico de ataque.</p></div></div>
+        <div class="layer"><span class="num">02</span><div><h3>WAF gerenciado</h3><p>Regras contra SQL injection, XSS, RCE e vulnerabilidades novas (zero-day) atualizadas pela nossa equipe em horas, não semanas.</p></div></div>
+        <div class="layer"><span class="num">03</span><div><h3>Bot management</h3><p>Score de reputação por requisição: separa cliente de verdade de scraper, credential stuffing e scalper de ingresso.</p></div></div>
+        <div class="layer"><span class="num">04</span><div><h3>Rate limiting adaptativo</h3><p>Limites por IP, rota e chave de API que apertam sozinhos quando o padrão foge do normal — sem derrubar usuário legítimo.</p></div></div>
+        <div class="layer"><span class="num">05</span><div><h3>Proteção de APIs</h3><p>Validação de schema OpenAPI, descoberta de endpoints sombra e bloqueio de abuso de lógica de negócio.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDGE COMPUTING -->
+<section id="edge">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Edge Computing</span>
+      <h2>Código seu, rodando<br>em 320 cidades</h2>
+      <p class="lead">Funções serverless executadas a milissegundos do usuário: sem cold start perceptível, deploy global em segundos e cobrança só pelo tempo de CPU usado.</p>
+    </div>
+    <div class="edge-grid">
+      <div class="card code-card">
+        <div class="code-tabs" role="tablist" aria-label="Exemplos de código na borda">
+          <button class="code-tab" role="tab" aria-selected="true" data-code="geo">Personalização por país</button>
+          <button class="code-tab" role="tab" aria-selected="false" data-code="ab">Teste A/B</button>
+          <button class="code-tab" role="tab" aria-selected="false" data-code="auth">Autenticação na borda</button>
+        </div>
+        <pre id="codeBlock" aria-label="Código de exemplo"></pre>
+        <div class="code-foot">
+          <p id="codeNote"></p>
+          <button class="copy-btn" id="copyCode">Copiar código</button>
+        </div>
+      </div>
+      <div class="card lat-card">
+        <h3>Origem × borda</h3>
+        <p style="color:var(--ink2);font-size:.94rem;margin-top:8px">Tempo de resposta para um usuário em cada cidade, com a origem hospedada em São Paulo.</p>
+        <div class="lat-row">
+          <label>Só origem <output id="latOriginOut">—</output></label>
+          <div class="lat-bar lat-origin"><i id="latOriginBar" style="width:60%"></i></div>
+        </div>
+        <div class="lat-row">
+          <label>Com MALHA Edge <output id="latEdgeOut">—</output></label>
+          <div class="lat-bar lat-edge"><i id="latEdgeBar" style="width:8%"></i></div>
+        </div>
+        <p class="mono" id="latGain" style="font-size:.88rem;color:var(--orange-d);font-weight:600"></p>
+        <div class="city-btns" id="cityBtns" role="group" aria-label="Cidade do usuário"></div>
+      </div>
+    </div>
+    <div class="use-cases">
+      <article class="card feature"><h3>Deploy em segundos</h3><p><code class="mono" style="color:var(--orange-d)">malha deploy</code> publica sua função em todas as cidades de uma vez, com rollback instantâneo e preview por branch.</p></article>
+      <article class="card feature"><h3>Dados na borda</h3><p>Chave-valor global, filas e armazenamento de objetos replicados automaticamente — leitura local, escrita consistente.</p></article>
+      <article class="card feature"><h3>Sem servidor para cuidar</h3><p>Escala de zero a milhões de requisições sem provisionar nada. Você paga por requisição, não por máquina ociosa.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- DNS -->
+<section id="dns" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">DNS &amp; Domínios</span>
+      <h2>O DNS mais rápido<br>da conversa</h2>
+      <p class="lead">Resolução autoritativa em anycast com mediana de 11ms, DNSSEC com um clique e propagação quase instantânea. Experimente o gerenciador abaixo — é uma demonstração interativa, nada sai do seu navegador.</p>
+    </div>
+    <div class="dns-grid">
+      <div class="card dns-card">
+        <h3 style="margin-bottom:6px">minhaloja.com.br</h3>
+        <p style="color:var(--muted);font-size:.9rem">Zona ativa · DNSSEC assinado · <span class="good">● saudável</span></p>
+        <div style="overflow-x:auto">
+        <table class="dns-table" aria-label="Registros DNS de exemplo">
+          <thead><tr><th>Tipo</th><th>Nome</th><th>Valor</th><th>TTL</th><th><span class="sr-only" style="position:absolute;left:-9999px">Ações</span></th></tr></thead>
+          <tbody id="dnsBody"></tbody>
+        </table>
+        </div>
+        <form class="dns-form" id="dnsForm">
+          <div class="field"><label for="dnsType">Tipo</label>
+            <select id="dnsType"><option>A</option><option>AAAA</option><option>CNAME</option><option>MX</option><option>TXT</option></select></div>
+          <div class="field"><label for="dnsName">Nome</label><input id="dnsName" placeholder="blog" autocomplete="off"></div>
+          <div class="field full"><label for="dnsValue">Valor</label><input id="dnsValue" placeholder="192.0.2.10 ou destino.exemplo.com" autocomplete="off"></div>
+          <button class="btn btn-dark full" type="submit" style="width:100%">Adicionar registro</button>
+        </form>
+        <p class="form-msg" id="dnsMsg" aria-live="polite"></p>
+      </div>
+      <div>
+        <div class="card dns-card">
+          <h3>Propagação</h3>
+          <p style="color:var(--ink2);font-size:.94rem;margin-top:8px">Ao salvar, a mudança é empurrada para todos os pontos de presença. Rode a verificação:</p>
+          <button class="btn btn-primary" id="propBtn" style="margin-top:16px">Verificar propagação</button>
+          <ul class="prop-steps" id="propSteps">
+            <li><span class="st">1</span> Zona assinada (DNSSEC)</li>
+            <li><span class="st">2</span> América do Sul atualizada</li>
+            <li><span class="st">3</span> Europa e América do Norte</li>
+            <li><span class="st">4</span> Ásia, Oceania e África</li>
+            <li><span class="st">5</span> Resolvedores públicos confirmando</li>
+          </ul>
+        </div>
+        <div class="card dns-card" style="margin-top:18px">
+          <h3>Registros sem pegadinha</h3>
+          <p style="color:var(--ink2);font-size:.94rem;margin-top:8px">Domínios a preço de custo, WHOIS privado incluso e renovação automática. Transferência assistida com importação automática da zona atual.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERFORMANCE -->
+<section id="performance">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Performance &amp; Analytics</span>
+      <h2>Veja cada milissegundo,<br>corrija cada gargalo</h2>
+      <p class="lead">Tráfego, latência e erros em tempo real, por país, rota e dispositivo. Passe o dedo ou o mouse sobre o gráfico — ou navegue pelos pontos com o teclado.</p>
+    </div>
+    <div class="card chart-card">
+      <div class="chart-tabs" role="group" aria-label="Métrica do gráfico">
+        <button class="region-btn chart-tab" data-metric="traffic" aria-pressed="true">Tráfego (req/s)</button>
+        <button class="region-btn chart-tab" data-metric="latency" aria-pressed="false">Latência p95 (ms)</button>
+        <button class="region-btn chart-tab" data-metric="errors" aria-pressed="false">Erros 5xx (%)</button>
+      </div>
+      <div class="chart-wrap">
+        <div class="tooltip" id="chartTip"></div>
+        <svg id="chartSvg" viewBox="0 0 900 320" width="100%" role="img" aria-label="Gráfico das últimas 24 horas"></svg>
+      </div>
+      <p class="mono" id="chartSummary" style="font-size:.86rem;color:var(--muted)"></p>
+    </div>
+    <div class="cwv">
+      <article class="card cwv-card"><span class="eyebrow">LCP</span><div class="val">1,4<small>s</small></div><div class="gauge"><i style="width:88%"></i></div><p><span class="good">Bom.</span> Maior elemento visível carregado rápido com imagens otimizadas e cache de HTML na borda.</p></article>
+      <article class="card cwv-card"><span class="eyebrow">INP</span><div class="val">96<small>ms</small></div><div class="gauge"><i style="width:92%"></i></div><p><span class="good">Bom.</span> Resposta à interação enxuta: scripts de terceiros isolados e priorização inteligente de recursos.</p></article>
+      <article class="card cwv-card"><span class="eyebrow">CLS</span><div class="val">0,03</div><div class="gauge"><i style="width:95%"></i></div><p><span class="good">Bom.</span> Layout estável com dimensões reservadas para mídia e fontes servidas da própria borda.</p></article>
+    </div>
+    <div class="rules">
+      <article class="card rule"><h3>HTTP/3 + QUIC</h3><p>Protocolo moderno ligado por padrão: menos handshakes, recuperação rápida em redes móveis instáveis.</p></article>
+      <article class="card rule"><h3>TLS 1.3 e 0-RTT</h3><p>Certificados gratuitos e renovação automática, com retomada de sessão para visitas repetidas quase instantâneas.</p></article>
+      <article class="card rule"><h3>Imagens sob medida</h3><p>Redimensionamento, AVIF/WebP e qualidade adaptativa por dispositivo — até 70% menos peso sem perder nitidez.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ZERO TRUST -->
+<section id="zero-trust" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Zero Trust &amp; Acesso</span>
+      <h2>Nunca confie.<br>Sempre verifique.</h2>
+      <p class="lead">Troque a VPN lenta por acesso baseado em identidade: cada pessoa, dispositivo e requisição é verificado antes de tocar nos sistemas internos. Monte uma política e veja a decisão.</p>
+    </div>
+    <div class="card" style="padding:28px;margin-bottom:26px">
+      <div class="zt-flow" aria-label="Fluxo de acesso Zero Trust">
+        <div class="zt-box"><b>Usuário</b><span>identidade + MFA</span></div><span class="zt-arrow">→</span>
+        <div class="zt-box"><b>Dispositivo</b><span>postura e certificado</span></div><span class="zt-arrow">→</span>
+        <div class="zt-box hot"><b>MALHA Access</b><span>política em tempo real</span></div><span class="zt-arrow">→</span>
+        <div class="zt-box"><b>Aplicação</b><span>interna ou SaaS</span></div><span class="zt-arrow">→</span>
+        <div class="zt-box"><b>Auditoria</b><span>log de cada acesso</span></div>
+      </div>
+    </div>
+    <div class="zt-grid">
+      <div class="features" style="grid-template-columns:1fr;margin-top:0">
+        <article class="card feature"><h3>Identidade única</h3><p>SSO com Google, Microsoft, Okta ou SAML/OIDC. Grupos sincronizados automaticamente: entrou na empresa, ganhou acesso; saiu, perdeu na hora.</p></article>
+        <article class="card feature"><h3>Gateway seguro</h3><p>Filtro de DNS e proxy web para a equipe inteira, bloqueando phishing e malware antes do clique — no escritório ou em casa.</p></article>
+        <article class="card feature"><h3>Sem expor a origem</h3><p>Túneis de saída conectam seus servidores à MALHA sem abrir portas públicas. Sistema interno invisível para a internet.</p></article>
+      </div>
+      <div class="card policy-card">
+        <h3>Simulador de política</h3>
+        <p style="color:var(--muted);font-size:.92rem;margin:6px 0 8px">Acesso ao painel financeiro interno. Ative as condições do solicitante:</p>
+        <div class="toggle-row"><div><b>MFA confirmado</b><span>Segundo fator validado agora</span></div><button class="switch policy-switch" role="switch" aria-checked="true" data-policy="mfa" aria-label="MFA confirmado"></button></div>
+        <div class="toggle-row"><div><b>Dispositivo gerenciado</b><span>Certificado corporativo válido</span></div><button class="switch policy-switch" role="switch" aria-checked="true" data-policy="device" aria-label="Dispositivo gerenciado"></button></div>
+        <div class="toggle-row"><div><b>País permitido</b><span>Origem dentro da lista aprovada</span></div><button class="switch policy-switch" role="switch" aria-checked="false" data-policy="country" aria-label="País permitido"></button></div>
+        <div class="toggle-row"><div><b>Risco baixo da sessão</b><span>Comportamento dentro do padrão</span></div><button class="switch policy-switch" role="switch" aria-checked="true" data-policy="risk" aria-label="Risco baixo da sessão"></button></div>
+        <div class="decision deny" id="policyDecision" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos">
+  <div class="wrap">
+    <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center">
+      <span class="eyebrow">Planos &amp; preços</span>
+      <h2>Comece grátis.<br>Cresça sem susto.</h2>
+      <p class="lead" style="margin-left:auto;margin-right:auto">Preços em reais, sem taxa escondida por pico de tráfego — e proteção contra DDoS ilimitada em todos os planos, inclusive o gratuito.</p>
+    </div>
+    <div style="text-align:center">
+      <div class="billing" role="group" aria-label="Período de cobrança">
+        <button id="billMonthly" aria-pressed="true">Mensal</button>
+        <button id="billYearly" aria-pressed="false">Anual · −20%</button>
+      </div>
+    </div>
+    <div class="plans" id="plansGrid"></div>
+
+    <div class="faq">
+      <h2 style="text-align:center;margin-bottom:28px">Perguntas frequentes</h2>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Preciso mudar meu provedor de hospedagem?<span class="plus">+</span></button><div class="faq-a"><p>Não. A MALHA fica na frente da sua infraestrutura atual: você aponta o DNS para nós e mantemos sua origem onde está — nuvem, servidor próprio ou outro provedor. A migração leva minutos e é reversível.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">O plano gratuito tem limite de tráfego?<span class="plus">+</span></button><div class="faq-a"><p>Não cobramos por banda no Free, no Pro e no Business. Se um vídeo seu viralizar, a conta não muda. Limites existem só em recursos avançados, como regras de WAF personalizadas e retenção de logs.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Como funciona a cobrança das funções na borda?<span class="plus">+</span></button><div class="faq-a"><p>Por requisição e tempo de CPU efetivamente usado, com franquia generosa inclusa nos planos pagos. Sem custo por máquina ociosa e sem cold start cobrado de você.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">A MALHA atende a LGPD?<span class="plus">+</span></button><div class="faq-a"><p>Sim. Oferecemos DPA, controles de retenção e região de logs, anonimização de IP e relatórios de subprocessadores. No Enterprise, é possível restringir o processamento a regiões específicas.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">E se eu sofrer um ataque DDoS gigante?<span class="plus">+</span></button><div class="faq-a"><p>A mitigação é automática e ilimitada em todos os planos — você nunca recebe uma fatura pelo ataque. Nossa capacidade de borda absorve picos muito acima dos maiores ataques já registrados publicamente.</p></div></div>
+    </div>
+
+    <div class="cta" style="margin-top:70px">
+      <h2>Sua próxima visita pode<br>chegar em 18 milissegundos</h2>
+      <p>Crie a conta, aponte o DNS e veja latência, cache e segurança trabalhando na primeira hora.</p>
+      <a class="btn" href="#topo">Começar grátis agora →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <b>MALHA</b>
+        <p style="margin-top:10px;max-width:320px;font-size:.94rem">Edge, rede e segurança global em uma plataforma só: CDN, WAF, DNS, funções na borda e Zero Trust.</p>
+        <p class="mono" style="margin-top:16px;font-size:.84rem"><span style="color:#7ddba3">●</span> Todos os sistemas operacionais</p>
+      </div>
+      <nav aria-label="Produto"><h4>Produto</h4><a href="#rede">Rede global</a><a href="#cdn">CDN &amp; Cache</a><a href="#seguranca">Segurança</a><a href="#edge">Edge Computing</a><a href="#dns">DNS &amp; Domínios</a></nav>
+      <nav aria-label="Plataforma"><h4>Plataforma</h4><a href="#performance">Performance</a><a href="#zero-trust">Zero Trust</a><a href="#planos">Planos &amp; preços</a><a href="#planos">Perguntas frequentes</a></nav>
+      <nav aria-label="Começar"><h4>Começar</h4><a href="#topo">Criar conta grátis</a><a href="#cdn">Simulador de cache</a><a href="#edge">Exemplos de código</a><a href="#dns">Testar o DNS</a></nav>
+    </div>
+    <div class="signature">
+      <p>Projeto de portfólio em HTML5 puro, feito por Karolaine Brandelero, Engenheira de Software, Arquiteta de Sistemas e IA Aplicada.</p>
+      <p><a href="https://portfolio-karolaine-brandelero.pages.dev/" target="_blank" rel="noopener">Ver portfólio completo →</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var fmt=function(n){return n.toLocaleString("pt-BR")};
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Menu móvel */
+var burger=$("#burger"),menu=$("#mobileMenu");
+burger.addEventListener("click",function(){
+  var open=menu.classList.toggle("open");
+  burger.setAttribute("aria-expanded",open?"true":"false");
+  burger.textContent=open?"✕":"☰";
+});
+$$("a",menu).forEach(function(a){a.addEventListener("click",function(){menu.classList.remove("open");burger.textContent="☰";burger.setAttribute("aria-expanded","false")})});
+
+/* Contadores KPI */
+$$("[data-count]").forEach(function(el){
+  var target=+el.getAttribute("data-count");
+  if(reduced){el.textContent=fmt(target);return}
+  var start=null;
+  function step(t){if(!start)start=t;var p=Math.min((t-start)/1400,1);el.textContent=fmt(Math.round(target*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step);
+});
+
+/* Hero: req/s oscilante */
+var heroClock=$("#heroClock"),baseReq=718000;
+function tickHero(){
+  baseReq+=Math.round((Math.random()-0.46)*26000);
+  baseReq=Math.max(590000,Math.min(860000,baseReq));
+  heroClock.textContent=fmt(baseReq)+" req/s agora";
+  $("#statLatency").textContent=(16+Math.round(Math.random()*5))+"ms";
+}
+tickHero(); if(!reduced)setInterval(tickHero,2600);
+
+/* REDE GLOBAL */
+var regions={
+  sul:{label:"América do Sul",code:"AMÉRICA DO SUL",desc:"Maior densidade de PoPs do hemisfério sul, com backbone próprio ligando as capitais brasileiras.",lat:12,pops:48,cap:"38",near:96,cities:["São Paulo","Rio de Janeiro","Brasília","Fortaleza","Porto Alegre","Santiago","Buenos Aires","Bogotá","Lima","Montevidéu"],route:"o tráfego brasileiro é resolvido dentro do país, sem tromboning para os EUA — menos latência e menos custo de trânsito internacional.",x:228,y:278,node:"São Paulo"},
+  norte:{label:"América do Norte",code:"AMÉRICA DO NORTE",desc:"Cobertura metro a metro nos EUA, Canadá e México, junto aos maiores provedores de acesso.",lat:14,pops:86,cap:"72",near:98,cities:["Virgínia","Chicago","Dallas","São Francisco","Toronto","Cidade do México","Miami","Seattle"],route:"peering direto com os principais ISPs coloca 98% dos usuários a menos de 25ms de um PoP.",x:165,y:118,node:"Virgínia"},
+  europa:{label:"Europa",code:"EUROPA",desc:"Presença em 40+ países com conformidade GDPR e residência de dados configurável por zona.",lat:11,pops:92,cap:"68",near:99,cities:["Frankfurt","Londres","Paris","Amsterdã","Madri","Milão","Varsóvia","Estocolmo"],route:"a malha europeia troca tráfego nos grandes IXPs (DE-CIX, LINX, AMS-IX), encurtando o caminho até cada operadora.",x:408,y:102,node:"Frankfurt"},
+  asia:{label:"Ásia",code:"ÁSIA",desc:"Do Japão à Índia, com rotas otimizadas para redes móveis e os grandes mercados de e-commerce.",lat:16,pops:58,cap:"54",near:94,cities:["Singapura","Tóquio","Seul","Mumbai","Jacarta","Hong Kong","Bangkok","Hanói"],route:"cabos submarinos dedicados evitam os gargalos dos estreitos mais congestionados do Pacífico.",x:592,y:132,node:"Singapura"},
+  oceania:{label:"Oceania",code:"OCEANIA",desc:"Austrália e Nova Zelândia atendidas localmente — sem o salto transoceânico que penaliza a região.",lat:15,pops:18,cap:"12",near:95,cities:["Sydney","Melbourne","Perth","Auckland","Brisbane"],route:"cache regional compartilhado mantém hit ratio alto mesmo longe das origens europeias e americanas.",x:656,y:292,node:"Sydney"},
+  africa:{label:"África",code:"ÁFRICA",desc:"Expansão acelerada acompanhando o crescimento do acesso móvel no continente.",lat:21,pops:18,cap:"9",near:88,cities:["Joanesburgo","Lagos","Nairóbi","Cairo","Casablanca","Acra"],route:"parcerias com operadoras móveis locais entregam conteúdo dentro da rede de cada operadora.",x:428,y:228,node:"Joanesburgo"}
+};
+var regionBtns=$("#regionBtns"),mapNodes=$("#mapNodes");
+Object.keys(regions).forEach(function(key){
+  var r=regions[key];
+  var b=document.createElement("button");
+  b.className="region-btn";b.textContent=r.label;b.setAttribute("aria-pressed",key==="sul"?"true":"false");b.dataset.region=key;
+  b.addEventListener("click",function(){selectRegion(key)});
+  regionBtns.appendChild(b);
+  var g=document.createElementNS("http://www.w3.org/2000/svg","g");
+  g.setAttribute("class","map-node"+(key==="sul"?" active":""));g.dataset.region=key;
+  g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label","Região "+r.label);
+  g.innerHTML='<circle cx="'+r.x+'" cy="'+r.y+'" r="9"/><text x="'+(r.x+14)+'" y="'+(r.y+4)+'">'+r.node+'</text>';
+  g.addEventListener("click",function(){selectRegion(key)});
+  g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();selectRegion(key)}});
+  mapNodes.appendChild(g);
+});
+function selectRegion(key){
+  var r=regions[key];
+  $$(".region-btn",regionBtns).forEach(function(b){b.setAttribute("aria-pressed",b.dataset.region===key?"true":"false")});
+  $$(".map-node",mapNodes).forEach(function(g){g.classList.toggle("active",g.dataset.region===key)});
+  $("#regionCode").textContent=r.code;
+  $("#regionName").textContent=r.label;
+  $("#regionDesc").textContent=r.desc;
+  $("#regionLatency").textContent=r.lat;
+  $("#regionPops").textContent=r.pops;
+  $("#regionCap").textContent=r.cap;
+  $("#regionNear").textContent=r.near;
+  $("#regionRoute").textContent=r.route;
+  $("#regionCities").innerHTML=r.cities.map(function(c){return "<span>"+c+"</span>"}).join("");
+}
+selectRegion("sul");
+
+/* SIMULADOR DE CACHE */
+var simV=$("#simVisitors"),simS=$("#simSize"),simH=$("#simHit");
+function fmtCompact(n){
+  if(n>=1e6)return (n/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mi";
+  if(n>=1e3)return (n/1e3).toLocaleString("pt-BR",{maximumFractionDigits:0})+" mil";
+  return fmt(Math.round(n));
+}
+function runSim(){
+  var visitors=+simV.value,size=+simS.value,hit=+simH.value/100;
+  $("#outVisitors").textContent=fmtCompact(visitors);
+  $("#outSize").textContent=size.toLocaleString("pt-BR",{minimumFractionDigits:1})+" MB";
+  $("#outHit").textContent=Math.round(hit*100)+"%";
+  $("#barHit").style.width=(hit*100)+"%";
+  $("#barMiss").style.width=((1-hit)*100)+"%";
+  var totalGB=visitors*size/1000;
+  var savedGB=totalGB*hit;
+  $("#resBand").innerHTML=(savedGB>=1000?(savedGB/1000).toLocaleString("pt-BR",{maximumFractionDigits:1})+"<i> TB</i>":fmt(Math.round(savedGB))+"<i> GB</i>");
+  var avgMs=Math.round(hit*18+(1-hit)*240);
+  $("#resTime").innerHTML=avgMs+"<i> ms</i>";
+  $("#resTimeNote").textContent="Contra ~240ms servindo tudo da origem: "+Math.round((1-avgMs/240)*100)+"% mais rápido em média.";
+  var money=savedGB*0.42;
+  $("#resMoney").innerHTML="R$ "+fmtCompact(money).replace(" mi","<i> mi</i>").replace(" mil","<i> mil</i>");
+  var originReq=visitors*(1-hit);
+  $("#resOrigin").textContent=fmtCompact(originReq);
+  $("#resOriginNote").textContent="De "+fmtCompact(visitors)+" visitas — sua origem respira com "+Math.round((1-hit)*100)+"% da carga.";
+}
+[simV,simS,simH].forEach(function(el){el.addEventListener("input",runSim)});
+runSim();
+
+/* PAINEL DE AMEAÇAS */
+var threatTypes=[["DDoS L7","flood HTTP"],["WAF","SQL injection"],["WAF","XSS refletido"],["BOT","credential stuffing"],["BOT","scraping agressivo"],["RATE LIMIT","abuso de API"],["WAF","path traversal"],["BOT","scalper de checkout"]];
+var countries=["Brasil","Estados Unidos","Alemanha","Índia","Vietnã","Holanda","Indonésia","Polônia","Argentina","Coreia do Sul"];
+var feed=$("#threatFeed"),threatTotal=1284903,feedPaused=false;
+function addEvent(initial){
+  var t=threatTypes[Math.floor(Math.random()*threatTypes.length)];
+  var c=countries[Math.floor(Math.random()*countries.length)];
+  var li=document.createElement("li");
+  li.innerHTML='<span class="tag">'+t[0]+'</span><span>'+t[1]+'</span><span class="where">'+c+'</span><span class="blocked">bloqueado ✓</span>';
+  feed.insertBefore(li,feed.firstChild);
+  while(feed.children.length>6)feed.removeChild(feed.lastChild);
+  if(!initial){
+    threatTotal+=Math.floor(40+Math.random()*900);
+    $("#threatCount").textContent=fmt(threatTotal);
+    $("#statBlocked").textContent=(threatTotal/1e6).toLocaleString("pt-BR",{maximumFractionDigits:2})+" mi";
+  }
+}
+for(var i=0;i<6;i++)addEvent(true);
+$("#threatCount").textContent=fmt(threatTotal);
+var feedTimer=setInterval(function(){if(!feedPaused&&!document.hidden)addEvent(false)},2800);
+$("#pauseFeed").addEventListener("click",function(){
+  feedPaused=!feedPaused;
+  this.textContent=feedPaused?"Retomar painel":"Pausar painel";
+  this.setAttribute("aria-pressed",feedPaused?"true":"false");
+});
+
+/* EDGE: código */
+var codes={
+  geo:{note:"Preço e idioma resolvidos na borda, sem ida à origem.",plain:'export default {\n  async fetch(request) {\n    const pais = request.cf.country; // "BR", "PT", "US"...\n    const moeda = { BR: "BRL", PT: "EUR" }[pais] || "USD";\n    const url = new URL(request.url);\n    url.searchParams.set("moeda", moeda);\n    return fetch(url, request);\n  }\n}',
+  html:'<span class="k">export default</span> {\n  <span class="k">async</span> <span class="f">fetch</span>(request) {\n    <span class="k">const</span> pais = request.cf.country; <span class="c">// "BR", "PT", "US"...</span>\n    <span class="k">const</span> moeda = { BR: <span class="s">"BRL"</span>, PT: <span class="s">"EUR"</span> }[pais] || <span class="s">"USD"</span>;\n    <span class="k">const</span> url = <span class="k">new</span> URL(request.url);\n    url.searchParams.set(<span class="s">"moeda"</span>, moeda);\n    <span class="k">return</span> fetch(url, request);\n  }\n}'},
+  ab:{note:"Variante consistente por usuário, decidida em <1ms na borda.",plain:'export default {\n  async fetch(request) {\n    const cookie = request.headers.get("cookie") || "";\n    let variante = cookie.match(/ab=(A|B)/)?.[1];\n    if (!variante) variante = Math.random() < 0.5 ? "A" : "B";\n    const res = await fetch(request);\n    res.headers.set("set-cookie", `ab=${variante}; Path=/`);\n    return res;\n  }\n}',
+  html:'<span class="k">export default</span> {\n  <span class="k">async</span> <span class="f">fetch</span>(request) {\n    <span class="k">const</span> cookie = request.headers.get(<span class="s">"cookie"</span>) || <span class="s">""</span>;\n    <span class="k">let</span> variante = cookie.match(<span class="s">/ab=(A|B)/</span>)?.[1];\n    <span class="k">if</span> (!variante) variante = Math.random() &lt; 0.5 ? <span class="s">"A"</span> : <span class="s">"B"</span>;\n    <span class="k">const</span> res = <span class="k">await</span> fetch(request);\n    res.headers.set(<span class="s">"set-cookie"</span>, <span class="s">`ab=${variante}; Path=/`</span>);\n    <span class="k">return</span> res;\n  }\n}'},
+  auth:{note:"Token inválido é barrado na borda; a origem só vê tráfego legítimo.",plain:'export default {\n  async fetch(request, env) {\n    const token = request.headers.get("authorization");\n    const sessao = token && await env.SESSOES.get(token);\n    if (!sessao) return new Response("Não autorizado", { status: 401 });\n    return fetch(request);\n  }\n}',
+  html:'<span class="k">export default</span> {\n  <span class="k">async</span> <span class="f">fetch</span>(request, env) {\n    <span class="k">const</span> token = request.headers.get(<span class="s">"authorization"</span>);\n    <span class="k">const</span> sessao = token &amp;&amp; <span class="k">await</span> env.SESSOES.get(token);\n    <span class="k">if</span> (!sessao) <span class="k">return new</span> Response(<span class="s">"Não autorizado"</span>, { status: 401 });\n    <span class="k">return</span> fetch(request);\n  }\n}'}
+};
+var currentCode="geo";
+function showCode(key){
+  currentCode=key;
+  $("#codeBlock").innerHTML=codes[key].html;
+  $("#codeNote").textContent=codes[key].note;
+  $$(".code-tab").forEach(function(t){t.setAttribute("aria-selected",t.dataset.code===key?"true":"false")});
+}
+$$(".code-tab").forEach(function(t){t.addEventListener("click",function(){showCode(t.dataset.code)})});
+showCode("geo");
+$("#copyCode").addEventListener("click",function(){
+  var btn=this,txt=codes[currentCode].plain;
+  function done(){btn.textContent="Copiado ✓";setTimeout(function(){btn.textContent="Copiar código"},1800)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){btn.textContent="Selecione e copie"})}
+  else btn.textContent="Selecione e copie";
+});
+
+/* EDGE: latência por cidade */
+var citiesLat=[["Manaus",86,14],["Lisboa",172,16],["Nova York",128,15],["Tóquio",248,18],["Sydney",262,17],["Joanesburgo",196,21]];
+var cityBtns=$("#cityBtns");
+citiesLat.forEach(function(c,idx){
+  var b=document.createElement("button");
+  b.className="region-btn";b.textContent=c[0];b.setAttribute("aria-pressed",idx===3?"true":"false");
+  b.addEventListener("click",function(){
+    $$(".region-btn",cityBtns).forEach(function(x){x.setAttribute("aria-pressed","false")});
+    b.setAttribute("aria-pressed","true");showLatency(c);
+  });
+  cityBtns.appendChild(b);
+});
+function showLatency(c){
+  $("#latOriginOut").textContent=c[1]+"ms";
+  $("#latEdgeOut").textContent=c[2]+"ms";
+  $("#latOriginBar").style.width=Math.min(c[1]/2.8,100)+"%";
+  $("#latEdgeBar").style.width=Math.max(c[2]/2.8,4)+"%";
+  $("#latGain").textContent="Usuário em "+c[0]+": "+Math.round((1-c[2]/c[1])*100)+"% mais rápido com a borda ("+(c[1]/c[2]).toFixed(1).replace(".",",")+"×).";
+}
+showLatency(citiesLat[3]);
+
+/* DNS interativo */
+var dnsRecords=[
+  {type:"A",name:"@",value:"192.0.2.10",ttl:"Automático"},
+  {type:"CNAME",name:"www",value:"minhaloja.com.br",ttl:"Automático"},
+  {type:"MX",name:"@",value:"mail.minhaloja.com.br (10)",ttl:"3600"},
+  {type:"TXT",name:"@",value:"v=spf1 include:_spf.malha.net ~all",ttl:"3600"}
+];
+function renderDns(){
+  $("#dnsBody").innerHTML=dnsRecords.map(function(r,i){
+    return "<tr><td><span class='type-badge'>"+r.type+"</span></td><td class='mono'>"+r.name+"</td><td class='mono'>"+r.value+"</td><td>"+r.ttl+"</td>"+
+    "<td><button class='del-btn' data-del='"+i+"' aria-label='Remover registro "+r.type+" "+r.name+"'>✕</button></td></tr>";
+  }).join("")||"<tr><td colspan='5' style='color:var(--muted)'>Nenhum registro. Adicione o primeiro abaixo.</td></tr>";
+  $$("[data-del]").forEach(function(b){b.addEventListener("click",function(){
+    var removed=dnsRecords.splice(+b.dataset.del,1)[0];
+    renderDns();
+    $("#dnsMsg").textContent="Registro "+removed.type+" "+removed.name+" removido (demonstração).";
+    $("#dnsMsg").style.color="var(--orange-d)";
+  })});
+}
+renderDns();
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+$("#dnsForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var type=$("#dnsType").value,name=$("#dnsName").value.trim()||"@",value=$("#dnsValue").value.trim();
+  var msg=$("#dnsMsg");
+  if(!value){msg.textContent="Informe o valor do registro para continuar.";msg.style.color="var(--red)";$("#dnsValue").focus();return}
+  if(type==="A"&&!/^\d{1,3}(\.\d{1,3}){3}$/.test(value)){msg.textContent="Registro A precisa de um IPv4 válido, ex.: 192.0.2.10.";msg.style.color="var(--red)";return}
+  dnsRecords.push({type:type,name:esc(name),value:esc(value),ttl:"Automático"});
+  renderDns();
+  msg.textContent="Registro "+type+" "+name+" adicionado e propagando para a rede ✓";
+  msg.style.color="var(--green)";
+  $("#dnsName").value="";$("#dnsValue").value="";
+});
+$("#propBtn").addEventListener("click",function(){
+  var steps=$$("#propSteps li"),btn=this;
+  steps.forEach(function(li){li.classList.remove("done");li.querySelector(".st").textContent=steps.indexOf(li)+1});
+  btn.disabled=true;btn.textContent="Verificando…";
+  steps.forEach(function(li,i){
+    setTimeout(function(){
+      li.classList.add("done");li.querySelector(".st").textContent="✓";
+      if(i===steps.length-1){btn.disabled=false;btn.textContent="Propagação completa ✓";setTimeout(function(){btn.textContent="Verificar propagação"},2600)}
+    },reduced?30:420*(i+1));
+  });
+});
+
+/* GRÁFICO */
+var chartData={
+  traffic:{unit:"req/s",label:"Tráfego",data:[182,164,151,148,160,205,298,412,528,604,668,712,745,728,690,642,618,655,702,664,571,472,356,248],fmt:function(v){return fmt(v*1000)+" req/s"}},
+  latency:{unit:"ms",label:"Latência p95",data:[24,23,22,22,23,25,29,34,38,36,33,31,30,31,29,28,27,29,32,30,27,25,24,24],fmt:function(v){return v+" ms"}},
+  errors:{unit:"%",label:"Erros 5xx",data:[0.04,0.03,0.03,0.05,0.04,0.06,0.08,0.11,0.14,0.12,0.09,0.08,0.07,0.08,0.06,0.05,0.05,0.07,0.09,0.07,0.05,0.04,0.04,0.03],fmt:function(v){return v.toLocaleString("pt-BR",{minimumFractionDigits:2})+"%"}}
+};
+var chartSvg=$("#chartSvg"),tip=$("#chartTip");
+function drawChart(key){
+  var cfg=chartData[key],data=cfg.data;
+  var W=900,H=320,padL=56,padR=18,padT=22,padB=38;
+  var max=Math.max.apply(null,data)*1.15,min=0;
+  var x=function(i){return padL+(W-padL-padR)*i/(data.length-1)};
+  var y=function(v){return padT+(H-padT-padB)*(1-(v-min)/(max-min))};
+  var pts=data.map(function(v,i){return x(i).toFixed(1)+","+y(v).toFixed(1)}).join(" ");
+  var area="M"+x(0)+","+y(data[0])+" L"+data.map(function(v,i){return x(i).toFixed(1)+","+y(v).toFixed(1)}).join(" L")+" L"+x(data.length-1)+","+(H-padB)+" L"+x(0)+","+(H-padB)+" Z";
+  var svg="";
+  for(var g=0;g<=4;g++){
+    var gv=min+(max-min)*g/4,gy=y(gv);
+    svg+='<line class="grid-line" x1="'+padL+'" y1="'+gy+'" x2="'+(W-padR)+'" y2="'+gy+'"/>';
+    svg+='<text class="axis" x="'+(padL-8)+'" y="'+(gy+4)+'" text-anchor="end">'+(key==="errors"?gv.toFixed(2):Math.round(gv))+'</text>';
+  }
+  [0,6,12,18,23].forEach(function(i){svg+='<text class="axis" x="'+x(i)+'" y="'+(H-12)+'" text-anchor="middle">'+String(i).padStart(2,"0")+'h</text>'});
+  svg+='<path d="'+area+'" fill="rgba(244,129,32,.14)"/>';
+  svg+='<polyline points="'+pts+'" fill="none" stroke="#e8590c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+  data.forEach(function(v,i){
+    svg+='<circle class="chart-pt" tabindex="0" r="5" cx="'+x(i)+'" cy="'+y(v)+'" data-i="'+i+'" aria-label="'+String(i).padStart(2,"0")+'h: '+cfg.fmt(v)+'"/>';
+  });
+  chartSvg.innerHTML=svg;
+  var peak=Math.max.apply(null,data),peakIdx=data.indexOf(peak);
+  var avg=data.reduce(function(a,b){return a+b},0)/data.length;
+  $("#chartSummary").textContent=cfg.label+" · últimas 24h · média "+cfg.fmt(key==="errors"?Math.round(avg*100)/100:Math.round(avg))+" · pico "+cfg.fmt(peak)+" às "+String(peakIdx).padStart(2,"0")+"h";
+  $$(".chart-pt",chartSvg).forEach(function(pt){
+    function show(){
+      var i=+pt.dataset.i,rect=chartSvg.getBoundingClientRect(),wrap=chartSvg.parentElement.getBoundingClientRect();
+      tip.textContent=String(i).padStart(2,"0")+"h · "+cfg.fmt(data[i]);
+      tip.style.left=(rect.left-wrap.left+rect.width*x(i)/W)+"px";
+      tip.style.top=(rect.top-wrap.top+rect.height*y(data[i])/H)+"px";
+      tip.style.opacity="1";
+    }
+    pt.addEventListener("mouseenter",show);pt.addEventListener("focus",show);pt.addEventListener("click",show);
+    pt.addEventListener("mouseleave",function(){tip.style.opacity="0"});
+    pt.addEventListener("blur",function(){tip.style.opacity="0"});
+  });
+}
+$$(".chart-tab").forEach(function(t){t.addEventListener("click",function(){
+  $$(".chart-tab").forEach(function(x){x.setAttribute("aria-pressed","false")});
+  t.setAttribute("aria-pressed","true");drawChart(t.dataset.metric);
+})});
+drawChart("traffic");
+
+/* ZERO TRUST */
+var policy={mfa:true,device:true,country:false,risk:true};
+var policyLabels={mfa:"MFA não confirmado",device:"dispositivo não gerenciado",country:"país fora da lista permitida",risk:"risco de sessão elevado"};
+function evalPolicy(){
+  var missing=Object.keys(policy).filter(function(k){return !policy[k]});
+  var box=$("#policyDecision");
+  if(missing.length===0){
+    box.className="decision allow";
+    box.innerHTML="<span aria-hidden='true'>✓</span><span>Acesso liberado<small>Identidade, dispositivo e contexto aprovados. Sessão registrada em auditoria.</small></span>";
+  }else{
+    box.className="decision deny";
+    box.innerHTML="<span aria-hidden='true'>✕</span><span>Acesso negado<small>Motivo: "+missing.map(function(k){return policyLabels[k]}).join("; ")+".</small></span>";
+  }
+}
+$$(".policy-switch").forEach(function(sw){
+  sw.addEventListener("click",function(){
+    var k=sw.dataset.policy;
+    policy[k]=!policy[k];
+    sw.setAttribute("aria-checked",policy[k]?"true":"false");
+    evalPolicy();
+  });
+});
+evalPolicy();
+
+/* PLANOS */
+var plans=[
+  {name:"Free",desc:"Para projetos pessoais e primeiros sites.",monthly:0,features:["CDN global + cache","DNS autoritativo","DDoS ilimitado","Certificado TLS gratuito","3 regras de página"],cta:"Começar grátis",featured:false},
+  {name:"Pro",desc:"Para sites e lojas em crescimento.",monthly:119,features:["Tudo do Free","WAF gerenciado","Otimização de imagens","Analytics avançado","20 regras de cache","Suporte em português"],cta:"Assinar o Pro",featured:true},
+  {name:"Business",desc:"Para operações que não podem cair.",monthly:649,features:["Tudo do Pro","Bot management","Rate limiting adaptativo","Logs em tempo real","SLA de 99,99%","Suporte prioritário 24/7"],cta:"Assinar o Business",featured:false},
+  {name:"Enterprise",desc:"Para escala global e requisitos sob medida.",monthly:null,features:["Tudo do Business","Zero Trust completo","Residência de dados","Engenheiro dedicado","SLA personalizado","Faturamento flexível"],cta:"Falar com vendas",featured:false}
+];
+var yearly=false;
+function renderPlans(){
+  $("#plansGrid").innerHTML=plans.map(function(p){
+    var price;
+    if(p.monthly===null)price="Sob consulta";
+    else if(p.monthly===0)price="R$ 0<small> /mês</small>";
+    else{
+      var v=yearly?Math.round(p.monthly*0.8):p.monthly;
+      price="R$ "+fmt(v)+"<small> /mês"+(yearly?", no anual":"")+"</small>";
+    }
+    return '<article class="card plan'+(p.featured?" featured":"")+'">'+
+      (p.featured?'<span class="flag">Mais popular</span>':"")+
+      "<h3>"+p.name+"</h3><p class='desc'>"+p.desc+"</p>"+
+      "<div class='price'>"+price+"</div>"+
+      "<ul>"+p.features.map(function(f){return "<li>"+f+"</li>"}).join("")+"</ul>"+
+      '<a class="btn '+(p.featured?"btn-primary":"btn-ghost")+'" href="#topo">'+p.cta+"</a></article>";
+  }).join("");
+}
+renderPlans();
+$("#billMonthly").addEventListener("click",function(){yearly=false;this.setAttribute("aria-pressed","true");$("#billYearly").setAttribute("aria-pressed","false");renderPlans()});
+$("#billYearly").addEventListener("click",function(){yearly=true;this.setAttribute("aria-pressed","true");$("#billMonthly").setAttribute("aria-pressed","false");renderPlans()});
+
+/* FAQ */
+$$(".faq-item").forEach(function(item){
+  var q=$(".faq-q",item);
+  q.addEventListener("click",function(){
+    var open=item.classList.toggle("open");
+    q.setAttribute("aria-expanded",open?"true":"false");
+  });
+});
+})();
+</script>
+</body>
+</html>
